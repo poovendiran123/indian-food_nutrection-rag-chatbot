@@ -6,6 +6,43 @@ A bilingual AI-powered Indian Food and Nutrition Assistant built using Retrieval
 
 ![Indian Food Assistant RAG Architecture](indian_food_assistant_rag_architecture.png)
 
+
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A["User"] --> B["Streamlit Chatbot Interface"]
+    B --> C["Tamil / English Query"]
+    C --> D["Multilingual-E5-Base Embedding"]
+    D --> E["Semantic Search"]
+    E <--> F[("ChromaDB Vector Database")]
+    F --> G["Retrieve Relevant Food Information"]
+    G --> H["Retrieved Context + Conversation History"]
+    H --> I["Groq API - GPT-OSS-20B"]
+    I --> J["Generate AI Response"]
+    J --> K["Tamil / English Answer"]
+    G --> L["Retrieved Food Sources"]
+    K --> M["Display Response in Streamlit"]
+    L --> M
+
+    subgraph DATA["Food Knowledge Base"]
+        N["Fruits JSON"]
+        O["Vegetables JSON"]
+        P["Meat JSON"]
+        Q["Seafood JSON"]
+        R["Food Recipes"]
+        N --> S["Data Processing"]
+        O --> S
+        P --> S
+        Q --> S
+        R --> S
+        S --> T["Text Embeddings"]
+        T --> F
+    end
+```
+
+
 ## ✨ Key Features
 
 - *Bilingual Support:* Supports Tamil and English questions.
